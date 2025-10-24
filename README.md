@@ -1,1 +1,27 @@
-# Hello, Node.js!
+# SPEAK
+
+To use this tool with the [OpenAI Text-to-Speech API](https://platform.openai.com/docs/api-reference/audio/createSpeech), set the following environment variables:
+
+```bash
+export TTS_API_BASE_URL=https://api.openai.com/v1
+export TTS_API_KEY="your_api_key_here"
+export TTS_MODEL="tts-1"
+export TTS_VOICE="alloy"
+```
+
+To use this tool with [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI), first run the container, then set the following environment variables (see the [full list of voices](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)):
+
+```bash
+export TTS_API_BASE_URL=http://127.0.0.1:8880/v1
+export TTS_VOICE="af_bella"
+```
+
+## Synthesizing Speech
+
+To synthesize speech, run:
+
+```bash
+./speak.js "Jupiter is the largest planet in our solar system."
+```
+
+This will generate an MP3 audio file. If [SoX](https://sourceforge.net/projects/sox) is installed, it will automatically play the audio.
