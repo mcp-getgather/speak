@@ -1,5 +1,7 @@
 # SPEAK
 
+This is sample code for using TTS (text-to-speech), also known as a speech synthesizer. It is available in JavaScript and Python.
+
 To use this tool with the [OpenAI Text-to-Speech API](https://platform.openai.com/docs/api-reference/audio/createSpeech), set the following environment variables:
 
 ```bash
@@ -22,6 +24,7 @@ To synthesize speech, run:
 
 ```bash
 ./speak.js "Jupiter is the largest planet in our solar system."
+./speak.py "Jupiter is the largest planet in our solar system."
 ```
 
 This will generate an MP3 audio file. If [SoX](https://sourceforge.net/projects/sox) is installed, it will automatically play the audio.
