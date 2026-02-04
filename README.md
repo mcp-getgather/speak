@@ -19,6 +19,16 @@ export TTS_MODEL="kokoro"
 export TTS_VOICE="af_bella"
 ```
 
+To use this tool with [piper-tts-http-server](https://github.com/Kamil-Krawiec/piper-tts-http-server), first run the container, then set the following environment variables (see the [full list of voices](https://github.com/rhasspy/piper/blob/master/VOICES.md)):
+
+
+```bash
+export TTS_API_BASE_URL=http://127.0.0.1:5000/v1
+export TTS_MODEL="piper"
+export TTS_VOICE="en_US-ryan-medium"
+```
+
+
 ## Synthesizing Speech
 
 To synthesize speech, run:
