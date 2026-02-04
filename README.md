@@ -15,6 +15,7 @@ To use this tool with [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI)
 
 ```bash
 export TTS_API_BASE_URL=http://127.0.0.1:8880/v1
+export TTS_MODEL="kokoro"
 export TTS_VOICE="af_bella"
 ```
 
