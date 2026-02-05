@@ -8,13 +8,14 @@ const TTS_API_KEY = process.env.TTS_API_KEY || process.env.OPENAI_API_KEY;
 const TTS_MODEL = process.env.TTS_MODEL;
 const TTS_VOICE = process.env.TTS_VOICE;
 
+const TTS_AUDIO_FORMAT = process.env.TTS_AUDIO_FORMAT || 'mp3'
 const TTS_DEBUG = process.env.TTS_DEBUG;
 
 
 const speak = async (input) => {
     const model = TTS_MODEL || 'kokoro';
     const voice = TTS_VOICE || 'af_bella';
-    const format = 'mp3';
+    const format = TTS_AUDIO_FORMAT;
     const response_format = format;
     const speed = 1.0;
 
@@ -63,7 +64,7 @@ const speak = async (input) => {
         process.exit(1);
     }
 
-    const filename = `${(new Date()).toISOString().slice(0, 16).replace(/[-:T]/g, '')}.mp3`;
+    const filename = `${(new Date()).toISOString().slice(0, 16).replace(/[-:T]/g, '')}.${TTS_AUDIO_FORMAT}`;
     const buffer = await speak(input);
     fs.writeFileSync(filename, Buffer.from(buffer));
     TTS_DEBUG && console.log(`Saved ${buffer.byteLength} bytes to ${filename}`);
