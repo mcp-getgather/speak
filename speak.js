@@ -7,6 +7,7 @@ const TTS_API_BASE_URL = process.env.TTS_API_BASE_URL || 'https://api.openai.com
 const TTS_API_KEY = process.env.TTS_API_KEY || process.env.OPENAI_API_KEY;
 const TTS_MODEL = process.env.TTS_MODEL;
 const TTS_VOICE = process.env.TTS_VOICE;
+const TTS_LANG = process.env.TTS_LANG;
 
 const TTS_AUDIO_FORMAT = process.env.TTS_AUDIO_FORMAT || 'mp3'
 const TTS_DEBUG = process.env.TTS_DEBUG;
@@ -16,10 +17,11 @@ const speak = async (input) => {
     const model = TTS_MODEL || 'kokoro';
     const voice = TTS_VOICE || 'af_bella';
     const format = TTS_AUDIO_FORMAT;
+    const lang = TTS_LANG;
     const response_format = format;
     const speed = 1.0;
 
-    const body = { input, model, voice, format, response_format, speed };
+    const body = { input, model, voice, format, response_format, speed, lang };
     const auth = (TTS_API_KEY) ? { 'Authorization': `Bearer ${TTS_API_KEY}` } : {};
 
     const url = `${TTS_API_BASE_URL}/audio/speech`;

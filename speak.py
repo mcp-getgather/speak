@@ -12,6 +12,7 @@ TTS_API_BASE_URL = os.getenv('TTS_API_BASE_URL', 'https://api.openai.com/v1')
 TTS_API_KEY = os.getenv('TTS_API_KEY') or os.getenv('OPENAI_API_KEY')
 TTS_MODEL = os.getenv('TTS_MODEL')
 TTS_VOICE = os.getenv('TTS_VOICE')
+TTS_LANG = os.getenv('TTS_LANG')
 TTS_AUDIO_FORMAT = os.getenv('TTS_AUDIO_FORMAT', 'mp3')
 TTS_DEBUG = os.getenv('TTS_DEBUG')
 
@@ -19,6 +20,7 @@ def speak(input: str) -> bytes:
     model = TTS_MODEL or 'kokoro'
     voice = TTS_VOICE or 'af_bella'
     format = TTS_AUDIO_FORMAT
+    lang = TTS_LANG
     response_format = format
     speed = 1.0
 
@@ -28,7 +30,8 @@ def speak(input: str) -> bytes:
         'voice': voice,
         'format': format,
         'response_format': response_format,
-        'speed': speed
+        'speed': speed,
+        'lang': lang
     }
 
     url = f"{TTS_API_BASE_URL}/audio/speech"
