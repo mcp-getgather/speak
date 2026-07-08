@@ -12,12 +12,13 @@ TTS_API_BASE_URL = os.getenv('TTS_API_BASE_URL', 'https://api.openai.com/v1')
 TTS_API_KEY = os.getenv('TTS_API_KEY') or os.getenv('OPENAI_API_KEY')
 TTS_MODEL = os.getenv('TTS_MODEL')
 TTS_VOICE = os.getenv('TTS_VOICE')
+TTS_AUDIO_FORMAT = os.getenv('TTS_AUDIO_FORMAT', 'mp3')
 TTS_DEBUG = os.getenv('TTS_DEBUG')
 
 def speak(input: str) -> bytes:
     model = TTS_MODEL or 'kokoro'
     voice = TTS_VOICE or 'af_bella'
-    format = 'mp3'
+    format = TTS_AUDIO_FORMAT
     response_format = format
     speed = 1.0
 
@@ -74,7 +75,7 @@ def main():
         print('echo "Good morning" | ./speak.py')
         sys.exit(1)
     
-    filename = datetime.now().isoformat()[:16].replace('-', '').replace(':', '').replace('T', '') + '.mp3'
+    filename = datetime.now().isoformat()[:16].replace('-', '').replace(':', '').replace('T', '') + f'.{TTS_AUDIO_FORMAT}'
     buffer = speak(input)
     
     with open(filename, 'wb') as f:
