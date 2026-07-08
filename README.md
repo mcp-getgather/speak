@@ -11,6 +11,15 @@ export TTS_MODEL="tts-1"
 export TTS_VOICE="alloy"
 ```
 
+To use this tool with [Supertonic 3](https://github.com/supertone-inc/supertonic-py), first run [the server](https://github.com/supertone-inc/supertonic-py#local-server-http), then set the following environment variables:
+
+```bash
+export TTS_API_BASE_URL=http://127.0.0.1:7788/v1
+export TTS_MODEL="supertonic-3"
+export TTS_VOICE="F3"
+export TTS_AUDIO_FORMAT=wav
+```
+
 To use this tool with [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI), first run the container, then set the following environment variables (see the [full list of voices](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)):
 
 ```bash
